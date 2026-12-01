@@ -67,7 +67,7 @@ jobs:
 
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-report
           path: .build/tests*.xml
@@ -75,7 +75,7 @@ jobs:
 
       - name: Upload coverage data
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage.json
@@ -129,7 +129,7 @@ jobs:
       - name: Zip app
         run: cd build && ditto -c -k --keepParent "TCL Remote.app" TCLRemote.zip
       - name: Upload app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: TCLRemote-app
           path: build/TCLRemote.zip
